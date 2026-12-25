@@ -1,0 +1,12 @@
+{
+  "name": "md-overhaul-skills",
+  "description": "Audit the Claude Code memory layer: measure CLAUDE.md and MEMORY.md against the documented caps, find sync conflicts, identify gaps tier by tier.",
+  "author": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "homepage": "https://github.com/HermeticOrmus/claude-md-overhaul-skills",
+  "repository": "https://github.com/HermeticOrmus/claude-md-overhaul-skills",
+  "license": "MIT",
+  "keywords": ["claude-md", "memory", "audit", "skills"]
+}

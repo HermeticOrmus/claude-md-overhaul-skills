@@ -1,0 +1,15 @@
+{
+  "name": "md-overhaul-skills",
+  "description": "A skill that audits CLAUDE.md and MEMORY.md files for Claude Code",
+  "owner": {
+    "name": "HermeticOrmus",
+    "url": "https://github.com/HermeticOrmus"
+  },
+  "plugins": [
+    {
+      "name": "md-overhaul-skills",
+      "source": "./",
+      "description": "Audit the Claude Code memory layer: measure CLAUDE.md and MEMORY.md against the documented caps, find sync conflicts, identify gaps tier by tier."
+    }
+  ]
+}

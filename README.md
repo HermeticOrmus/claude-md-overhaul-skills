@@ -19,6 +19,8 @@
 
 > **A single `CLAUDE.md` for auditing and improving the Claude Code memory layer. Measures CLAUDE.md and MEMORY.md against Anthropic's documented caps, finds sync conflicts, identifies gaps tier-by-tier.**
 
+One line installs the skill: see [Install](#install).
+
 ## The hidden cap
 
 Most Claude Code users don't realize: a 500-line CLAUDE.md still only loads the first 200 lines into working memory. Lines 201+ are silently dropped. Same for MEMORY.md past 200 lines or 25 KB.
@@ -39,11 +41,41 @@ Source: [code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory)
 
 ## Install
 
+One line, as a Claude Code plugin (Claude Code 2.1.275 or later):
+
+```bash
+claude plugin install md-overhaul-skills --marketplace HermeticOrmus/claude-md-overhaul-skills
+```
+
+The same install in two steps:
+
+```bash
+claude plugin marketplace add HermeticOrmus/claude-md-overhaul-skills
+claude plugin install md-overhaul-skills@md-overhaul-skills
+```
+
+The plugin holds the one skill of [`skills/`](skills/claude-md-overhaul/). Claude Code lists it as `md-overhaul-skills:claude-md-overhaul`. The plugin name has no `claude-` in front because Claude Code keeps that prefix for Anthropic's own plugins.
+
+One line, with the [skills CLI](https://skills.sh/docs), for Claude Code and the other agents it supports:
+
+```bash
+npx skills add HermeticOrmus/claude-md-overhaul-skills
+```
+
+### Manual copy (fallback)
+
+The `CLAUDE.md` alone, into the current folder:
+
 ```bash
 curl -o CLAUDE.md https://raw.githubusercontent.com/HermeticOrmus/claude-md-overhaul-skills/main/CLAUDE.md
 ```
 
-Or as a [Claude Code skill](skills/claude-md-overhaul/).
+Or the [skill](skills/claude-md-overhaul/) by hand, for every project on the machine:
+
+```bash
+git clone https://github.com/HermeticOrmus/claude-md-overhaul-skills
+mkdir -p ~/.claude/skills && cp -r claude-md-overhaul-skills/skills/claude-md-overhaul ~/.claude/skills/
+```
 
 ## When to use
 
